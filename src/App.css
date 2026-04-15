@@ -1,0 +1,132 @@
+/* 🔹 Body */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🔹 Container */
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 🔹 Box */
+.todo-box {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  padding: 25px;
+  border-radius: 20px;
+  width: 400px;
+  color: white;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 🔹 Title */
+.todo-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* 🔹 Input */
+.input-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-box input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+.input-box button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  background: #ff7eb3;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.input-box button:hover {
+  background: #ff4f91;
+}
+
+/* 🔹 List */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* 🔹 Item */
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.25);
+  margin-bottom: 12px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+li:hover {
+  transform: translateY(-2px);
+}
+
+/* 🔹 Text */
+.todo-text {
+  flex: 1;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* Completed */
+.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+  color: #90ee90;
+}
+
+/* 🔹 Buttons */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+/* Edit */
+.edit-btn {
+  background: linear-gradient(135deg, #ffd166, #ffb703);
+}
+
+/* Delete */
+.delete-btn {
+  background: linear-gradient(135deg, #ef476f, #d90429);
+  color: white;
+}
+
+/* Hover */
+.actions button:hover {
+  transform: scale(1.1);
+}

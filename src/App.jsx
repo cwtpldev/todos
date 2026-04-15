@@ -7,58 +7,50 @@ function App() {
   const [input, setInput] = useState("");
   const [editId, setEditId] = useState(null);
 
-  // 🔹 1. Fetch Data
+  // Fetch
   const fetchTodos = async () => {
     const { data, error } = await supabase
       .from("todos")
       .select("*")
       .order("id", { ascending: false });
 
-    if (error) console.log(error);
-    else setTodos(data);
+    if (!error) setTodos(data);
   };
 
   useEffect(() => {
     fetchTodos();
   }, []);
 
-  // 🔹 2. Add Todo
+  // Add
   const addTodo = async () => {
-    if (!input) return;
+    if (!input.trim()) return;
 
-    const { error } = await supabase
-      .from("todos")
-      .insert([{ text: input }]);
-
-    if (error) console.log(error);
-
+    await supabase.from("todos").insert([{ text: input }]);
     setInput("");
     fetchTodos();
   };
 
-  // 🔹 3. Update Todo
+  // Update
   const updateTodo = async () => {
-    if (!input) return;
+    if (!input.trim()) return;
 
-    const { error } = await supabase
+    await supabase
       .from("todos")
       .update({ text: input })
       .eq("id", editId);
-
-    if (error) console.log(error);
 
     setInput("");
     setEditId(null);
     fetchTodos();
   };
 
-  // 🔹 4. Delete Todo
+  // Delete
   const deleteTodo = async (id) => {
     await supabase.from("todos").delete().eq("id", id);
     fetchTodos();
   };
 
-  // 🔹 5. Toggle Complete
+  // Toggle
   const toggleTodo = async (todo) => {
     await supabase
       .from("todos")
@@ -71,7 +63,7 @@ function App() {
   return (
     <div className="container">
       <div className="todo-box">
-        <h2>To-Do List</h2>
+        <h2>✨ To-Do List</h2>
 
         {/* Input */}
         <div className="input-box">
@@ -79,9 +71,13 @@ function App() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Enter task..."
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                editId ? updateTodo() : addTodo();
+              }
+            }}
           />
 
-          {/* Add / Update Button */}
           <button onClick={editId ? updateTodo : addTodo}>
             {editId ? "Update" : "Add"}
           </button>
@@ -91,17 +87,18 @@ function App() {
         <ul>
           {todos.map((todo) => (
             <li key={todo.id}>
-              {/* Text */}
               <span
                 onClick={() => toggleTodo(todo)}
-                className={todo.is_completed ? "done" : ""}
+                className={`todo-text ${
+                  todo.is_completed ? "done" : ""
+                }`}
               >
                 {todo.text}
               </span>
 
-              {/* Buttons */}
-              <div>
+              <div className="actions">
                 <button
+                  className="edit-btn"
                   onClick={() => {
                     setInput(todo.text);
                     setEditId(todo.id);
@@ -110,7 +107,10 @@ function App() {
                   ✏️
                 </button>
 
-                <button onClick={() => deleteTodo(todo.id)}>
+                <button
+                  className="delete-btn"
+                  onClick={() => deleteTodo(todo.id)}
+                >
                   ❌
                 </button>
               </div>
